@@ -6,6 +6,8 @@ simple readout at the end is trained. So does it matter how the network is conne
 This interactive explainer lets you pick a wiring, send a pulse through it, and see
 what it remembers and how well it predicts.
 
+**[Try the app](https://does-wiring-matter.streamlit.app/)**
+
 ![The explainer: pick a wiring, then compare memory and prediction](examples/results/explainer.png)
 
 ## The short answer
