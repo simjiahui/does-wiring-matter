@@ -237,7 +237,7 @@ with st.expander("How the comparison was kept fair"):
   validation data. The results shown are on data never used for fitting or choosing.
 - **Repeats.** Every experiment runs 20 times, with new data and a new random network each time.
 - **A wider check.** The ring remembered more than the random network in all 36 combinations of
-  network size, feedback and input strength I tried, though at some settings only slightly.
+  network size, feedback and input strength we tried, though at some settings only slightly.
 """
     )
 with st.expander("What this doesn’t show"):
@@ -270,7 +270,7 @@ with st.expander("See the numbers"):
 st.divider()
 st.markdown(
     "Made by [Jia Hui Sim](https://simjiahui.github.io/), as a companion to "
-    "[my work on simple cycle reservoirs](https://simjiahui.github.io/publications/). "
+    "[our work on simple cycle reservoirs](https://simjiahui.github.io/publications/). "
     "The wirings follow [Martinuzzi (2025)](https://arxiv.org/abs/2507.06050), who compares ten "
     "of them; try them all in the Advanced lab, in the menu at the top. "
     "The code is on [GitHub](https://github.com/simjiahui/does-wiring-matter)."
