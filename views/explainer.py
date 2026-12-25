@@ -69,10 +69,13 @@ def as_image(match):
     return f'<img alt="" src="data:image/svg+xml;base64,{source}">'
 
 
-@st.cache_data
-def load():
-    path = Path(__file__).resolve().parents[1] / "data" / "explainer.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+DATA = Path(__file__).resolve().parents[1] / "data" / "explainer.json"
+
+
+@st.cache_data(max_entries=1)
+def load(version):
+    """`version` is the file's modification time, so an updated file is read again."""
+    return json.loads(DATA.read_text(encoding="utf-8"))
 
 
 def choice(label, options, default, names=str):
@@ -81,7 +84,7 @@ def choice(label, options, default, names=str):
     return default if picked is None else picked
 
 
-results = load()
+results = load(DATA.stat().st_mtime_ns)
 st.markdown('<div class="kicker">AN INTERACTIVE EXPLAINER</div>', unsafe_allow_html=True)
 st.title("Does wiring matter?")
 st.markdown(

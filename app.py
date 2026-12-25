@@ -9,7 +9,17 @@ import pandas  # noqa: F401
 import streamlit as st
 
 # Source deployments (e.g. Streamlit Community Cloud) do not install the local package.
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+SOURCE = Path(__file__).resolve().parent / "src"
+if str(SOURCE) not in sys.path:
+    sys.path.insert(0, str(SOURCE))
+
+# After an update, a running server can pair new pages with old modules still in memory.
+# When the source files change, forget the old modules so that they are imported afresh.
+version = max(path.stat().st_mtime_ns for path in SOURCE.rglob("*.py"))
+if getattr(sys, "_reservoir_source_version", None) != version:
+    for name in [n for n in sys.modules if n.split(".")[0] == "reservoir_topology_lab"]:
+        sys.modules.pop(name, None)
+    sys._reservoir_source_version = version
 
 st.set_page_config(page_title="Does wiring matter?", page_icon="◯", layout="wide")
 st.markdown(
