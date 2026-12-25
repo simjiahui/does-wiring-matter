@@ -20,12 +20,28 @@ KINDS = ("DL", "SC", "CJ", "Random")
 FEEDBACK = (0.5, 0.6, 0.7, 0.8, 0.9)
 HORIZONS = (1, 5, 10, 20)
 DELAYS, REPEATS = 40, 20
+RECALL_AFTER, RECALL_COUNT = (1, 5, 15, 30), 24
 
 
 def memory(job):
     kind, n, feedback, scale, seed = job
     config = matched(Config(topology=kind, n=n, input_scale=scale, leak=1.0, seed=seed), feedback)
     return [round(float(v), 4) for v in memory_capacity(config, delays=DELAYS)["scores"]]
+
+
+def recall(kind, feedback):
+    """The same inputs, as recovered 1, 5, 15 and 30 steps after each one arrived."""
+    config = matched(Config(topology=kind, n=60, input_scale=0.1, leak=1.0, seed=0), feedback)
+    result = memory_capacity(config, delays=DELAYS)
+    # An input that arrived at test time i is recalled k steps later, in row i + k.
+    rows = {k: slice(k, k + RECALL_COUNT) for k in RECALL_AFTER}
+    return {
+        "inputs": [round(float(v), 3) for v in result["expected"][rows[1], 0]],
+        "recalled": {
+            str(k): [round(float(v), 3) for v in result["recalled"][rows[k], k - 1]]
+            for k in RECALL_AFTER
+        },
+    }
 
 
 def horizon(job):
@@ -66,6 +82,7 @@ def main():
             k: {str(f): [curves[k, 60, f, 0.1, s] for s in range(REPEATS)] for f in FEEDBACK}
             for k in KINDS
         },
+        "recall": {k: {str(f): recall(k, f) for f in FEEDBACK} for k in KINDS},
         "memory_checks": [
             {
                 "units": n,

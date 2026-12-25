@@ -65,6 +65,9 @@ def memory_capacity(config, delays=20, length=2400, washout=100, beta=1e-6):
         "train_samples": len(indices),
         "test_samples": len(test),
         "input_seed": config.seed + 202,
+        # Row i of both arrays is test time i; column k - 1 is the input k steps earlier.
+        "expected": expected,
+        "recalled": predicted,
     }
 
 

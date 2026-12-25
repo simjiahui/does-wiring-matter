@@ -22,6 +22,20 @@ h2 {font-size:2.3rem !important; margin-top:2.5rem;}
 .takeaway {background:#0b1424; color:#f6ede7; padding:28px 32px; margin:20px 0;
  font-size:18px; line-height:1.65;}
 .takeaway b {color:#e9a7c4;}
+h3 {font-size:1.6rem !important;}
+.flow {display:flex; align-items:stretch; gap:14px; margin:8px 0;}
+.stage {flex:1; border:1px solid #d8cbc4; padding:20px; display:flex; flex-direction:column;
+ gap:8px; line-height:1.5;}
+.stage img {height:64px; width:128px;}
+.stage span {font-size:15px; color:#4b5561;}
+.arrow {align-self:center; font-size:24px; color:#a03a6c;}
+.caps {font-size:14px; color:#4b5561; margin-bottom:8px;}
+.scores {display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+.score {border:1px solid #d8cbc4; padding:12px 16px; display:flex; flex-direction:column;}
+.score span {font-size:14px;} .score b {font-size:30px; font-weight:400; line-height:1.3;}
+.score.on {border:2px solid #a03a6c; padding:11px 15px;}
+@media(max-width:640px) {.scores {grid-template-columns:1fr 1fr;} .flow {flex-direction:column;}
+ .arrow {transform:rotate(90deg);}}
 @media(max-width:640px) {h1 {font-size:2.5rem !important;} .takeaway {padding:22px;}}
 </style>""",
     unsafe_allow_html=True,

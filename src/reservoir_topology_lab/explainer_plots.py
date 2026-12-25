@@ -214,7 +214,7 @@ def error_figure(errors, names, chosen):
 def example_figure(truth, chosen, linear, name):
     fig = go.Figure()
     for values, label, line in [
-        (linear, "Linear method", dict(color="#4f7fa0", width=1.8, dash="dot")),
+        (linear, "Simple formula", dict(color="#4f7fa0", width=1.8, dash="dot")),
         (truth, "What really happened", dict(color=INK, width=2)),
         (chosen, name, dict(color=ACCENT, width=2, dash="dash")),
     ]:
@@ -229,4 +229,31 @@ def example_figure(truth, chosen, linear, name):
     )
     fig.update_xaxes(title="Time step in unseen data")
     fig.update_yaxes(title="Signal")
+    return fig
+
+
+def recall_figure(inputs, recalled, name):
+    """Grey columns are the real inputs; dots are what the readout recovers."""
+    step = np.arange(1, len(inputs) + 1)
+    fig = go.Figure(
+        [
+            go.Bar(
+                x=step, y=inputs, name="Number fed in", width=0.6,
+                marker=dict(color="#cfc6c1"), hovertemplate="%{y:.2f}",
+            ),
+            go.Scatter(
+                x=step, y=recalled, name=f"What the {name} recalls", mode="markers",
+                marker=dict(size=10, color=ACCENT, line=dict(color=SURFACE, width=2)),
+                hovertemplate="%{y:.2f}",
+            ),
+        ]
+    )  # fmt: skip
+    fig = base(fig, 270)
+    fig.update_layout(
+        hovermode="x unified",
+        showlegend=True,
+        legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, font=dict(color=INK)),
+    )
+    fig.update_xaxes(title="24 numbers, in the order they arrived", showticklabels=False)
+    fig.update_yaxes(range=[-1.15, 1.15], tickvals=[-1, 0, 1])
     return fig

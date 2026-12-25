@@ -45,12 +45,11 @@ def test_explainer_every_choice():
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not app.exception
     assert app.title[0].value == "Does wiring matter?"
-    for kind in ["DL", "CJ", "Random", "SC"]:
-        app.button_group[0].set_value(kind).run()
-        assert not app.exception, kind
-    for horizon in [1, 5, 10, 20]:
-        app.button_group[1].set_value(horizon).run()
-        assert not app.exception, horizon
+    # Controls in page order: wiring, recall delay, prediction horizon.
+    for index, options in enumerate([["DL", "CJ", "Random", "SC"], [1, 5, 30, 15], [1, 5, 10, 20]]):
+        for option in options:
+            app.button_group[index].set_value(option).run()
+            assert not app.exception, option
 
 
 def test_exploratory_comparison_matches_feedback():
@@ -76,3 +75,29 @@ def test_explainer_claims_hold_in_saved_study():
     for h in ("5", "10", "20"):
         errors = study["prediction"][h]["errors"]
         assert all(np.median(errors["Linear"]) > np.median(errors[k]) for k in kinds)
+
+
+def test_result_sentences_match_the_numbers():
+    from reservoir_topology_lab.explainer_text import memory_sentence, memory_totals
+
+    study = json.loads((ROOT / "data" / "explainer.json").read_text(encoding="utf-8"))
+    for feedback in ("0.5", "0.6", "0.7", "0.8", "0.9"):
+        totals = memory_totals({k: v[feedback] for k, v in study["memory"].items()})
+        assert "remembers longest" in memory_sentence("SC", totals)
+        assert "almost as long as the ring" in memory_sentence("DL", totals)
+        assert "forgets sooner than the ring" in memory_sentence("Random", totals)
+        assert totals["CJ"] < totals["SC"]
+        # Every wiring must be shown recalling the same inputs.
+        inputs = [study["recall"][k][feedback]["inputs"] for k in study["recall"]]
+        assert all(i == inputs[0] and len(i) == 24 for i in inputs)
+    assert "remembers longest" not in memory_sentence("DL", totals)
+
+
+def test_recall_examples_agree_with_the_memory_curves():
+    study = json.loads((ROOT / "data" / "explainer.json").read_text(encoding="utf-8"))
+    example = study["recall"]["SC"]["0.9"]
+    errors = [
+        np.mean(np.subtract(example["inputs"], example["recalled"][k]) ** 2)
+        for k in ("1", "5", "15", "30")
+    ]
+    assert errors[0] < 0.01 and errors[-1] == max(errors)

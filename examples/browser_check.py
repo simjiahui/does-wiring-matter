@@ -17,14 +17,16 @@ with sync_playwright() as p:
         headless=True,
         args=["--no-sandbox", "--disable-dev-shm-usage"],
     )
-    page = browser.new_page(viewport={"width": 1280, "height": 3250}, device_scale_factor=1)
+    page = browser.new_page(viewport={"width": 1280, "height": 4300}, device_scale_factor=1)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     response = page.goto(BASE, wait_until="networkidle")
     assert response.status == 200
     page.get_by_role("heading", name="Does wiring matter?", exact=True).wait_for()
     page.get_by_role("heading", name="So, does it matter?", exact=True).wait_for()
-    page.wait_for_function("document.querySelectorAll('.js-plotly-plot').length === 4")
+    page.wait_for_function("document.querySelectorAll('.js-plotly-plot').length === 5")
+    drawn = "[...document.querySelectorAll('.stage img')].filter(e => e.naturalWidth > 0).length"
+    assert page.evaluate(drawn) == 3, "diagram drawings missing"
     colors = (
         "[...document.querySelector('.js-plotly-plot')"
         ".querySelectorAll('.scatterlayer path.point')].map(e => e.style.fill).join()"
@@ -69,14 +71,14 @@ with sync_playwright() as p:
     page.get_by_text("Topology Gallery", exact=True).click()
     page.get_by_role("heading", name="Topology Gallery", exact=True).wait_for()
     mobile = browser.new_page(
-        viewport={"width": 390, "height": 4300},
+        viewport={"width": 390, "height": 5900},
         device_scale_factor=1,
         is_mobile=True,
         has_touch=True,
     )
     mobile.goto(BASE, wait_until="networkidle")
     mobile.get_by_role("heading", name="So, does it matter?", exact=True).wait_for()
-    mobile.wait_for_function("document.querySelectorAll('.js-plotly-plot').length === 4")
+    mobile.wait_for_function("document.querySelectorAll('.js-plotly-plot').length === 5")
     overflow = "document.documentElement.scrollWidth - document.documentElement.clientWidth"
     assert mobile.evaluate(overflow) <= 0
     mobile.evaluate("document.fonts.ready")
