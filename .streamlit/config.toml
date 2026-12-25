@@ -1,0 +1,46 @@
+[theme]
+base = "light"
+primaryColor = "#a03a6c"
+backgroundColor = "#f6ede7"
+secondaryBackgroundColor = "#ede0d8"
+textColor = "#182b41"
+borderColor = "#d8cbc4"
+font = "DM Sans, sans-serif"
+headingFont = "Cormorant Garamond, serif"
+baseRadius = "2px"
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/dm-sans-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/dm-sans-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/dm-sans-latin-700-normal.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Cormorant Garamond"
+url = "app/static/cormorant-garamond-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Cormorant Garamond"
+url = "app/static/cormorant-garamond-latin-600-normal.woff2"
+weight = 600
+
+[server]
+headless = true
+port = 8501
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

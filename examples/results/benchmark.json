@@ -1,0 +1,2779 @@
+{
+  "description": "Exploratory one-seed demonstration; no hyperparameter optimization or paper reproduction",
+  "length": 1600,
+  "train_fraction": 0.6,
+  "validation_fraction": 0.2,
+  "washout": 50,
+  "ridge_grid": [
+    1e-08,
+    1e-06,
+    0.0001
+  ],
+  "integration": {
+    "Noisy sine": "sin(0.06 t) + 0.3 sin(0.017 t); Gaussian noise \u03c3=0.03; sample interval 1",
+    "NARMA10": "u~U(0,0.5); y[t+1]=0.3y[t]+0.05y[t]\u03a3(y[t\u22129:t])+1.5u[t\u22129]u[t]+0.1; burn 300",
+    "Mackey\u2013Glass": "dx/dt=0.2x(t\u221217)/(1+x(t\u221217)^10)\u22120.1x; history 1.2; RK4 h=0.1; sample 1; burn 300",
+    "Lorenz": "\u03c3=10, \u03c1=28, \u03b2=8/3; initial (1,1,1); DOP853 rtol=1e\u22129 atol=1e\u221211; \u0394t=0.02; burn 30",
+    "R\u00f6ssler": "a=b=0.2, c=5.7; initial (1,1,1); DOP853 rtol=1e\u22129 atol=1e\u221211; \u0394t=0.1; burn 100"
+  },
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "scikit-learn": "1.9.1"
+  },
+  "elapsed_seconds": 5.8697943139999325,
+  "records": [
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "DL",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.036475507244015534,
+        "MAE": 0.028841458797790015,
+        "NRMSE": 0.04964171239387394
+      },
+      "autonomous": {
+        "RMSE": 0.372383980368323,
+        "MAE": 0.3041349300084767,
+        "NRMSE": 0.5067997637390831
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.0519564853863966
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.051722119392528194
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0521104555904358
+        }
+      ],
+      "state_dimension": 1.0497448090949912,
+      "attractor": {
+        "normalized_mean_error": 0.12834001357815955,
+        "normalized_std_error": 0.10052336265203876,
+        "marginal_wasserstein": 0.1679340102035157,
+        "symmetric_cloud_distance": 0.030165162947693315,
+        "lag_one_correlation_error": 0.0014396298358879678,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "DLB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.04938080479178772,
+        "MAE": 0.038582822563305884,
+        "NRMSE": 0.06720530828681337
+      },
+      "autonomous": {
+        "RMSE": 5.437111385303704,
+        "MAE": 3.8914171680501126,
+        "NRMSE": 7.399692013521957
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.07318566647791384
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.07318600181960366
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0732194061821727
+        }
+      ],
+      "state_dimension": 2.7728814264894592,
+      "attractor": {
+        "normalized_mean_error": 5.15832404189155,
+        "normalized_std_error": 3.8900834266278226,
+        "marginal_wasserstein": 5.158324041891548,
+        "symmetric_cloud_distance": 2.0214207134377506,
+        "lag_one_correlation_error": 0.002714544146404263,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "SC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.03650399993041209,
+        "MAE": 0.028696266373843038,
+        "NRMSE": 0.049680489805082086
+      },
+      "autonomous": {
+        "RMSE": 0.33942519658770165,
+        "MAE": 0.27823371572393585,
+        "NRMSE": 0.4619441718937383
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.051695862701571754
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.05164711023158841
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0525094872761811
+        }
+      ],
+      "state_dimension": 1.049409082522788,
+      "attractor": {
+        "normalized_mean_error": 0.12779746469797754,
+        "normalized_std_error": 0.12005953104728262,
+        "marginal_wasserstein": 0.17455036485133643,
+        "symmetric_cloud_distance": 0.03274945159454781,
+        "lag_one_correlation_error": 0.0014608764250113593,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "CJ",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.046616646265271136,
+        "MAE": 0.03597785104187555,
+        "NRMSE": 0.06344339863970563
+      },
+      "autonomous": {
+        "RMSE": 0.5737184281411225,
+        "MAE": 0.4463430164414861,
+        "NRMSE": 0.7808079272021572
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.08725914443606932
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.08724534082356358
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.08614530432413935
+        }
+      ],
+      "state_dimension": 2.635147037344232,
+      "attractor": {
+        "normalized_mean_error": 0.020416209108556526,
+        "normalized_std_error": 0.11788622237149926,
+        "marginal_wasserstein": 0.11982249682608585,
+        "symmetric_cloud_distance": 0.035005462718386685,
+        "lag_one_correlation_error": 0.0016324255400581578,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "SLC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.06362401164148677,
+        "MAE": 0.04931169223556629,
+        "NRMSE": 0.08658974544540067
+      },
+      "autonomous": {
+        "RMSE": 1.1516482850192287,
+        "MAE": 0.9246690019029552,
+        "NRMSE": 1.5673474411573112
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.0741497131906848
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.07414970837933132
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.07414922739456349
+        }
+      ],
+      "state_dimension": 2.950652580778883,
+      "attractor": {
+        "normalized_mean_error": 0.377523289705579,
+        "normalized_std_error": 0.01084590443184097,
+        "marginal_wasserstein": 0.377523289705579,
+        "symmetric_cloud_distance": 0.02055156122880695,
+        "lag_one_correlation_error": 0.0006886360971980476,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "SLFB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.03818117164965899,
+        "MAE": 0.030053595960759072,
+        "NRMSE": 0.05196305370652456
+      },
+      "autonomous": {
+        "RMSE": 0.3887052216138158,
+        "MAE": 0.31617724736607644,
+        "NRMSE": 0.5290123229339307
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.053198519716538495
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.05319838197988095
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.05318578743183441
+        }
+      ],
+      "state_dimension": 2.3858966988340558,
+      "attractor": {
+        "normalized_mean_error": 0.2163781471011184,
+        "normalized_std_error": 0.10614472980475897,
+        "marginal_wasserstein": 0.23959840733451362,
+        "symmetric_cloud_distance": 0.028804335858194065,
+        "lag_one_correlation_error": 0.001392617869092394,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "SLDB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.04874135653987569,
+        "MAE": 0.03909873899374787,
+        "NRMSE": 0.06633504468774058
+      },
+      "autonomous": {
+        "RMSE": 4.566554857340971,
+        "MAE": 4.256467087790707,
+        "NRMSE": 6.214899256710443
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.06245734323181419
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.06245733652395213
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.062456667239067086
+        }
+      ],
+      "state_dimension": 2.9100588594276995,
+      "attractor": {
+        "normalized_mean_error": 5.768682771596602,
+        "normalized_std_error": 0.8661219796454396,
+        "marginal_wasserstein": 5.768682771596602,
+        "symmetric_cloud_distance": 2.3239597593302905,
+        "lag_one_correlation_error": 0.001245955857098635,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "SLFC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.04173384699233587,
+        "MAE": 0.03225980408295972,
+        "NRMSE": 0.056798103330650315
+      },
+      "autonomous": {
+        "RMSE": 0.3671051916994579,
+        "MAE": 0.278616742569869,
+        "NRMSE": 0.4996155426360076
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.050649809877597485
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.050649762078200905
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.05064521287382248
+        }
+      ],
+      "state_dimension": 4.723217655480438,
+      "attractor": {
+        "normalized_mean_error": 0.3334068572816005,
+        "normalized_std_error": 0.055238161875335035,
+        "marginal_wasserstein": 0.33340685728160047,
+        "symmetric_cloud_distance": 0.027334924127687624,
+        "lag_one_correlation_error": 0.0014211317832275583,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "FC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.03612962052592993,
+        "MAE": 0.02832974403196963,
+        "NRMSE": 0.049170974348609786
+      },
+      "autonomous": {
+        "RMSE": 0.31022343967933463,
+        "MAE": 0.25689901400413967,
+        "NRMSE": 0.4222017439641359
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.05136648401856101
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.05110091928902618
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.052184317850866864
+        }
+      ],
+      "state_dimension": 1.0489213910444397,
+      "attractor": {
+        "normalized_mean_error": 0.12111990026942311,
+        "normalized_std_error": 0.10292138912012827,
+        "marginal_wasserstein": 0.16266780085799323,
+        "symmetric_cloud_distance": 0.03117683247548721,
+        "lag_one_correlation_error": 0.0014752989809626582,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "DC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.049857022835942504,
+        "MAE": 0.04028964595603618,
+        "NRMSE": 0.06785342207524007
+      },
+      "autonomous": {
+        "RMSE": 0.7123057701510945,
+        "MAE": 0.6150699275026961,
+        "NRMSE": 0.96941977919002
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.06873999194365887
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.06873937750827161
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.06868798426417179
+        }
+      ],
+      "state_dimension": 2.322833374017473,
+      "attractor": {
+        "normalized_mean_error": 0.06241239501437331,
+        "normalized_std_error": 0.6746267318215715,
+        "marginal_wasserstein": 0.7205280634935003,
+        "symmetric_cloud_distance": 0.0706176632967306,
+        "lag_one_correlation_error": 0.00034767166785287795,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Noisy sine",
+      "config": {
+        "topology": "Random",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.03511954045917889,
+        "MAE": 0.027862863125522892,
+        "NRMSE": 0.04779629561328754
+      },
+      "autonomous": {
+        "RMSE": 0.2668195293944377,
+        "MAE": 0.2221342191986114,
+        "NRMSE": 0.3631307510176055
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.05123315918162023
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.05052121885645032
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.05063232244829661
+        }
+      ],
+      "state_dimension": 1.0766502531281443,
+      "attractor": {
+        "normalized_mean_error": 0.1196392782629242,
+        "normalized_std_error": 0.08163315694175688,
+        "marginal_wasserstein": 0.15100966568159738,
+        "symmetric_cloud_distance": 0.028040960702667976,
+        "lag_one_correlation_error": 0.0015057130007104513,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "DL",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07716194917847964,
+        "MAE": 0.06128846227246476,
+        "NRMSE": 0.7670257216475869
+      },
+      "autonomous": {
+        "RMSE": 0.09989364152975597,
+        "MAE": 0.08236625240308955,
+        "NRMSE": 0.9929893334490301
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.7698512655282336
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.7698451709345048
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.7692710165164867
+        }
+      ],
+      "state_dimension": 1.6600879927989654,
+      "attractor": {
+        "normalized_mean_error": 0.21363842289534585,
+        "normalized_std_error": 0.6304176907775373,
+        "marginal_wasserstein": 0.5846826360816031,
+        "symmetric_cloud_distance": 0.16028716883088867,
+        "lag_one_correlation_error": 0.3622469088480377,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "DLB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.08387083159322224,
+        "MAE": 0.06959509706992964,
+        "NRMSE": 0.8337151382629454
+      },
+      "autonomous": {
+        "RMSE": 0.11223787771832838,
+        "MAE": 0.09736226745139429,
+        "NRMSE": 1.1156967918729643
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.8339504575144933
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.8273908686495064
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.8240851837001133
+        }
+      ],
+      "state_dimension": 2.6500947901716474,
+      "attractor": {
+        "normalized_mean_error": 0.5625583312815756,
+        "normalized_std_error": 0.897007185089941,
+        "marginal_wasserstein": 0.9437031460654544,
+        "symmetric_cloud_distance": 0.30673958714879196,
+        "lag_one_correlation_error": 0.36945761636373464,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "SC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07705942982286802,
+        "MAE": 0.06164245591526398,
+        "NRMSE": 0.7660066314929439
+      },
+      "autonomous": {
+        "RMSE": 0.10345130403171887,
+        "MAE": 0.08496703406334472,
+        "NRMSE": 1.0283541560980114
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.7642358029965111
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.7642307780113655
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.7637401562430757
+        }
+      ],
+      "state_dimension": 1.6870475818695727,
+      "attractor": {
+        "normalized_mean_error": 0.21151961312955958,
+        "normalized_std_error": 0.592144980343795,
+        "marginal_wasserstein": 0.5633473814082465,
+        "symmetric_cloud_distance": 0.15188326751798564,
+        "lag_one_correlation_error": 0.3561711976089944,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "CJ",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07994250784764807,
+        "MAE": 0.06454012287526414,
+        "NRMSE": 0.7946657701755108
+      },
+      "autonomous": {
+        "RMSE": 0.09911840740297574,
+        "MAE": 0.0824675844295398,
+        "NRMSE": 0.9852831450767788
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 1.0263544334790622
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 1.0263329219461348
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 1.024247105448083
+        }
+      ],
+      "state_dimension": 2.861831697301891,
+      "attractor": {
+        "normalized_mean_error": 0.2451022300146981,
+        "normalized_std_error": 0.9214867516460152,
+        "marginal_wasserstein": 0.8165537067789668,
+        "symmetric_cloud_distance": 0.29931927336669845,
+        "lag_one_correlation_error": 0.4202617098636159,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "SLC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.08363609959485593,
+        "MAE": 0.06816005879017797,
+        "NRMSE": 0.8313817928464858
+      },
+      "autonomous": {
+        "RMSE": 0.10861101560642784,
+        "MAE": 0.08991813128445167,
+        "NRMSE": 1.0796440928637399
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.8643966093056002
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.8643965903665086
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.8643946965906218
+        }
+      ],
+      "state_dimension": 7.3457801499666875,
+      "attractor": {
+        "normalized_mean_error": 0.15824945801307333,
+        "normalized_std_error": 0.5440296171988133,
+        "marginal_wasserstein": 0.49795166330075713,
+        "symmetric_cloud_distance": 0.05437768300050688,
+        "lag_one_correlation_error": 0.29086298038007086,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "SLFB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.08545412846022904,
+        "MAE": 0.07126873299624618,
+        "NRMSE": 0.8494538467187053
+      },
+      "autonomous": {
+        "RMSE": 0.10520946329360267,
+        "MAE": 0.08585764106341827,
+        "NRMSE": 1.045831078220579
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.8531255061118054
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.8531254464613417
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.8531194837457984
+        }
+      ],
+      "state_dimension": 6.91126362566401,
+      "attractor": {
+        "normalized_mean_error": 0.14913940066236941,
+        "normalized_std_error": 0.5682316199511291,
+        "marginal_wasserstein": 0.5314880723829265,
+        "symmetric_cloud_distance": 0.08197662768170644,
+        "lag_one_correlation_error": 0.3963714618931383,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "SLDB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.08255893090707271,
+        "MAE": 0.06598942575189541,
+        "NRMSE": 0.8206742342780515
+      },
+      "autonomous": {
+        "RMSE": 0.10403554580080898,
+        "MAE": 0.08615851846719372,
+        "NRMSE": 1.0341617914587573
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.8291237589357091
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.8291237569193715
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.8291235553149758
+        }
+      ],
+      "state_dimension": 5.990021911603661,
+      "attractor": {
+        "normalized_mean_error": 0.20450440326900354,
+        "normalized_std_error": 0.7028534949973984,
+        "marginal_wasserstein": 0.634401315165029,
+        "symmetric_cloud_distance": 0.12084809653079999,
+        "lag_one_correlation_error": 0.16903172595193827,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "SLFC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.08401764578195815,
+        "MAE": 0.06885595283323487,
+        "NRMSE": 0.8351745396941197
+      },
+      "autonomous": {
+        "RMSE": 0.09606170834830248,
+        "MAE": 0.07805861223760927,
+        "NRMSE": 0.9548981324736479
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.8235197378070155
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.8235197353458131
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.8235194892371471
+        }
+      ],
+      "state_dimension": 6.518438797072805,
+      "attractor": {
+        "normalized_mean_error": 0.20410655680821455,
+        "normalized_std_error": 0.6549674065043818,
+        "marginal_wasserstein": 0.5944254019392545,
+        "symmetric_cloud_distance": 0.1129674302796348,
+        "lag_one_correlation_error": 0.2625110103609538,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "FC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07772846510333783,
+        "MAE": 0.06311176859328653,
+        "NRMSE": 0.7726571538588718
+      },
+      "autonomous": {
+        "RMSE": 0.10184680222967699,
+        "MAE": 0.08517951322800484,
+        "NRMSE": 1.0124046607094312
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.762876685652993
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.7628695522475705
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.7622135883958624
+        }
+      ],
+      "state_dimension": 1.7314044592256064,
+      "attractor": {
+        "normalized_mean_error": 0.20107386402742744,
+        "normalized_std_error": 0.612117645866459,
+        "marginal_wasserstein": 0.5611455229607991,
+        "symmetric_cloud_distance": 0.13790753305890646,
+        "lag_one_correlation_error": 0.24333438889303582,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "DC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.08344167591799721,
+        "MAE": 0.06746405848853505,
+        "NRMSE": 0.8294491309239235
+      },
+      "autonomous": {
+        "RMSE": 0.10717450938980332,
+        "MAE": 0.09229382739105832,
+        "NRMSE": 1.0653645518569534
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.8302657151531614
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.8302642014474313
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.8301191775319181
+        }
+      ],
+      "state_dimension": 2.8893108613414906,
+      "attractor": {
+        "normalized_mean_error": 0.47257937442037523,
+        "normalized_std_error": 0.8799806937195976,
+        "marginal_wasserstein": 0.8814642481612094,
+        "symmetric_cloud_distance": 0.2762592083402936,
+        "lag_one_correlation_error": 0.4010748622946827,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "NARMA10",
+      "config": {
+        "topology": "Random",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07660252610154523,
+        "MAE": 0.06121082936603819,
+        "NRMSE": 0.7614647956489523
+      },
+      "autonomous": {
+        "RMSE": 0.09728071109546603,
+        "MAE": 0.07985732905409285,
+        "NRMSE": 0.9670155876674092
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.7430963580762654
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.743012113143144
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.7406308533119316
+        }
+      ],
+      "state_dimension": 2.0962408722509225,
+      "attractor": {
+        "normalized_mean_error": 0.15986464154839775,
+        "normalized_std_error": 0.8732231028504982,
+        "marginal_wasserstein": 0.7646395705023099,
+        "symmetric_cloud_distance": 0.23925525687240443,
+        "lag_one_correlation_error": 0.0017324194426424633,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "DL",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.000857961787673977,
+        "MAE": 0.00066680462598439,
+        "NRMSE": 0.0038138818860641408
+      },
+      "autonomous": {
+        "RMSE": 2.7534376668577365,
+        "MAE": 2.5294086744480895,
+        "NRMSE": 12.239806239512719
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.0033988205320688303
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0037888026116548084
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.006014811235246344
+        }
+      ],
+      "state_dimension": 1.1446097322308768,
+      "attractor": {
+        "normalized_mean_error": 11.116516309161895,
+        "normalized_std_error": 3.94004955552717,
+        "marginal_wasserstein": 11.117900822339106,
+        "symmetric_cloud_distance": 4.637329063190643,
+        "lag_one_correlation_error": 0.008046994079737857,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "DLB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.003821839949676159,
+        "MAE": 0.003087865426462221,
+        "NRMSE": 0.016989155420340286
+      },
+      "autonomous": {
+        "RMSE": 4.399911792416865,
+        "MAE": 4.261872510059454,
+        "NRMSE": 19.558847639208985
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.016400226753762633
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.016450882067837118
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.018558209438957755
+        }
+      ],
+      "state_dimension": 1.9827054580327346,
+      "attractor": {
+        "normalized_mean_error": 18.886597726129988,
+        "normalized_std_error": 4.1101729443783555,
+        "marginal_wasserstein": 18.886981131711952,
+        "symmetric_cloud_distance": 8.508995932558063,
+        "lag_one_correlation_error": 0.004236425653150411,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "SC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.001008137131038954,
+        "MAE": 0.0007916233243984942,
+        "NRMSE": 0.004481453600820734
+      },
+      "autonomous": {
+        "RMSE": 1.4252401939538006,
+        "MAE": 1.0852296265600987,
+        "NRMSE": 6.335594238698766
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.004149861179643496
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0042939768073864725
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0060935287379248705
+        }
+      ],
+      "state_dimension": 1.1452110811204645,
+      "attractor": {
+        "normalized_mean_error": 3.962341744456749,
+        "normalized_std_error": 3.8496882437873206,
+        "marginal_wasserstein": 4.009549696615139,
+        "symmetric_cloud_distance": 1.660726742579502,
+        "lag_one_correlation_error": 0.008755611126057272,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "CJ",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.0031509821800281947,
+        "MAE": 0.002575086439413831,
+        "NRMSE": 0.01400700361294766
+      },
+      "autonomous": {
+        "RMSE": 0.292603878158021,
+        "MAE": 0.2188016790193398,
+        "NRMSE": 1.3007066826652838
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.015457980789910038
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.015453312999914351
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.015905167453175606
+        }
+      ],
+      "state_dimension": 2.5836623916886015,
+      "attractor": {
+        "normalized_mean_error": 0.8103927806254863,
+        "normalized_std_error": 0.9422013283468162,
+        "marginal_wasserstein": 0.94910928431525,
+        "symmetric_cloud_distance": 0.37355126796581234,
+        "lag_one_correlation_error": 0.0029013440974209326,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "SLC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.029268696708439713,
+        "MAE": 0.02327205347233912,
+        "NRMSE": 0.1301076036354214
+      },
+      "autonomous": {
+        "RMSE": 1.5091864317296662,
+        "MAE": 1.468252824346702,
+        "NRMSE": 6.708758918357281
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.13650463416230843
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.13650463454581976
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.13650467301211716
+        }
+      ],
+      "state_dimension": 3.8120525219295516,
+      "attractor": {
+        "normalized_mean_error": 6.526797500061024,
+        "normalized_std_error": 0.12865140194291047,
+        "marginal_wasserstein": 6.526797500061026,
+        "symmetric_cloud_distance": 3.0854837360682694,
+        "lag_one_correlation_error": 0.005045010627385715,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "SLFB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.01239858300891972,
+        "MAE": 0.010044156023765793,
+        "NRMSE": 0.05511519490720067
+      },
+      "autonomous": {
+        "RMSE": 1.0169978388244973,
+        "MAE": 0.7773829599886352,
+        "NRMSE": 4.520841943526076
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.05972992261391334
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.059729903407818245
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.05972800009362683
+        }
+      ],
+      "state_dimension": 4.298704343530424,
+      "attractor": {
+        "normalized_mean_error": 3.234794490238138,
+        "normalized_std_error": 1.9946603325815584,
+        "marginal_wasserstein": 3.234794490238138,
+        "symmetric_cloud_distance": 0.9883452906323364,
+        "lag_one_correlation_error": 0.008959456048220904,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "SLDB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.021670964164006216,
+        "MAE": 0.01656347132950024,
+        "NRMSE": 0.0963335417335106
+      },
+      "autonomous": {
+        "RMSE": 0.16330302736425867,
+        "MAE": 0.11599246276196315,
+        "NRMSE": 0.7259279689979061
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.09198343505444243
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.09198343369793191
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.09198329817116968
+        }
+      ],
+      "state_dimension": 2.995965197113321,
+      "attractor": {
+        "normalized_mean_error": 0.07526236383848595,
+        "normalized_std_error": 0.08643011842029069,
+        "marginal_wasserstein": 0.14585214940369245,
+        "symmetric_cloud_distance": 0.00719300792157194,
+        "lag_one_correlation_error": 0.00139003688247763,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "SLFC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.013535893376253355,
+        "MAE": 0.010592595223530576,
+        "NRMSE": 0.06017085993928361
+      },
+      "autonomous": {
+        "RMSE": 0.8706612672567398,
+        "MAE": 0.7053794818468713,
+        "NRMSE": 3.870334651022882
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.06093874001069702
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.06093873943289547
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.06093868307413746
+        }
+      ],
+      "state_dimension": 3.2670115118860457,
+      "attractor": {
+        "normalized_mean_error": 2.872748970843328,
+        "normalized_std_error": 1.556436285297067,
+        "marginal_wasserstein": 2.878551127592414,
+        "symmetric_cloud_distance": 0.964346989964959,
+        "lag_one_correlation_error": 0.00881876160428785,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "FC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.0006013948932531139,
+        "MAE": 0.0004392449906944285,
+        "NRMSE": 0.002673369749913744
+      },
+      "autonomous": {
+        "RMSE": 2.9122685196399325,
+        "MAE": 2.725316424764512,
+        "NRMSE": 12.94585413241063
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.0023986536971024558
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0028216690801600853
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.006272912158165247
+        }
+      ],
+      "state_dimension": 1.1537437020105534,
+      "attractor": {
+        "normalized_mean_error": 12.099239876765845,
+        "normalized_std_error": 3.5926038744751088,
+        "marginal_wasserstein": 12.09923987676585,
+        "symmetric_cloud_distance": 5.34057944973552,
+        "lag_one_correlation_error": 0.008513546212806533,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "DC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.004336148717368651,
+        "MAE": 0.0032581503620131083,
+        "NRMSE": 0.019275402804695516
+      },
+      "autonomous": {
+        "RMSE": 6.362587593632768,
+        "MAE": 5.863060484970149,
+        "NRMSE": 28.283494580382776
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.020529893570459826
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.02042244199069675
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.02195672356293184
+        }
+      ],
+      "state_dimension": 1.8689929425969627,
+      "attractor": {
+        "normalized_mean_error": 26.000225580913934,
+        "normalized_std_error": 10.152215035601964,
+        "marginal_wasserstein": 26.000225580913934,
+        "symmetric_cloud_distance": 12.293283806763357,
+        "lag_one_correlation_error": 0.005801047406354454,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Mackey\u2013Glass",
+      "config": {
+        "topology": "Random",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.00025223120793974854,
+        "MAE": 0.00019197990577270868,
+        "NRMSE": 0.0011212387881160907
+      },
+      "autonomous": {
+        "RMSE": 3.4845929478588507,
+        "MAE": 2.758275524781715,
+        "NRMSE": 15.489997474334853
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.001001070445135744
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0013801261512588396
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.003438665046645333
+        }
+      ],
+      "state_dimension": 1.2403356707310613,
+      "attractor": {
+        "normalized_mean_error": 0.0747159728522071,
+        "normalized_std_error": 14.435200440152375,
+        "marginal_wasserstein": 11.529596375782097,
+        "symmetric_cloud_distance": 5.265685582995358,
+        "lag_one_correlation_error": 0.5270685635481336,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "DL",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.017824197934286544,
+        "MAE": 0.013909616955877242,
+        "NRMSE": 0.0020868635736903487
+      },
+      "autonomous": {
+        "RMSE": 37.49921014610352,
+        "MAE": 23.908798456278532,
+        "NRMSE": 4.301845064064576
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.002032790987682846
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0020320658169738063
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.002055611791810013
+        }
+      ],
+      "state_dimension": 2.3581388539293977,
+      "attractor": {
+        "normalized_mean_error": 2.2962769312017635,
+        "normalized_std_error": 1.2807582256645567,
+        "marginal_wasserstein": 2.5017010461526876,
+        "symmetric_cloud_distance": 2.841839431313668,
+        "lag_one_correlation_error": 0.006211898729560776,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "DLB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.7613881169001457,
+        "MAE": 0.5445669839364221,
+        "NRMSE": 0.08814699812657685
+      },
+      "autonomous": {
+        "RMSE": 60.78155518309118,
+        "MAE": 41.345471447574056,
+        "NRMSE": 6.966380754498194
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.08345523776811133
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.08345519498124929
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0834509347909527
+        }
+      ],
+      "state_dimension": 2.344159264018205,
+      "attractor": {
+        "normalized_mean_error": 4.579419714415019,
+        "normalized_std_error": 0.9072796897413248,
+        "marginal_wasserstein": 4.678877234773433,
+        "symmetric_cloud_distance": 5.643112103212723,
+        "lag_one_correlation_error": 0.012051917693827593,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "SC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.018961681206332414,
+        "MAE": 0.014402093723871063,
+        "NRMSE": 0.002206934665563694
+      },
+      "autonomous": {
+        "RMSE": 14.630467526475865,
+        "MAE": 11.291040103047887,
+        "NRMSE": 1.7038636717557283
+      },
+      "selected_beta": 1e-06,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.0020906851127030913
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.002090468779721713
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0021085475248124354
+        }
+      ],
+      "state_dimension": 2.430593808091831,
+      "attractor": {
+        "normalized_mean_error": 0.15468482663253139,
+        "normalized_std_error": 0.5010258396895567,
+        "marginal_wasserstein": 0.4941569796356943,
+        "symmetric_cloud_distance": 0.6258337664137112,
+        "lag_one_correlation_error": 0.003993824025719757,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "CJ",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.3621049207828866,
+        "MAE": 0.24549385715703803,
+        "NRMSE": 0.041657402430896814
+      },
+      "autonomous": {
+        "RMSE": 44.480653238269014,
+        "MAE": 27.941417069964412,
+        "NRMSE": 5.101922977926803
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.03328345434963402
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.03328346813541523
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.03328485906495303
+        }
+      ],
+      "state_dimension": 3.137655056441661,
+      "attractor": {
+        "normalized_mean_error": 2.7905217081964238,
+        "normalized_std_error": 1.104535628458294,
+        "marginal_wasserstein": 3.0852451694987066,
+        "symmetric_cloud_distance": 3.7190879899669214,
+        "lag_one_correlation_error": 0.011182295498786354,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "SLC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 1.1247690698588066,
+        "MAE": 0.8194447097184683,
+        "NRMSE": 0.1279087433589928
+      },
+      "autonomous": {
+        "RMSE": 28.158667521791298,
+        "MAE": 24.22199476823071,
+        "NRMSE": 3.2381481191379526
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.1263204831733287
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.1263204831935823
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.1263204852413731
+        }
+      ],
+      "state_dimension": 4.974069618367888,
+      "attractor": {
+        "normalized_mean_error": 2.7877292865025787,
+        "normalized_std_error": 0.33067285719315803,
+        "marginal_wasserstein": 2.7897237764878997,
+        "symmetric_cloud_distance": 2.1653877185475316,
+        "lag_one_correlation_error": 0.007156679566257614,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "SLFB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.8259025360067737,
+        "MAE": 0.5635063305941699,
+        "NRMSE": 0.09529598001548067
+      },
+      "autonomous": {
+        "RMSE": 45.58429034648533,
+        "MAE": 32.373156252223765,
+        "NRMSE": 5.120535717532275
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.08824431267897082
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0882443051935583
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.08824355971463684
+        }
+      ],
+      "state_dimension": 3.623459362452614,
+      "attractor": {
+        "normalized_mean_error": 3.3952111652819004,
+        "normalized_std_error": 0.9608632693912136,
+        "marginal_wasserstein": 3.4457708851036375,
+        "symmetric_cloud_distance": 3.204918515716156,
+        "lag_one_correlation_error": 0.0061038121527209705,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "SLDB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 2.730581980582943,
+        "MAE": 2.0850637631131423,
+        "NRMSE": 0.31244254551473516
+      },
+      "autonomous": {
+        "RMSE": 10.110487995741554,
+        "MAE": 8.373131181478785,
+        "NRMSE": 1.1834297019733813
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.3210759775881761
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.3210759784428932
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.3210760641478232
+        }
+      ],
+      "state_dimension": 4.603399847861869,
+      "attractor": {
+        "normalized_mean_error": 0.5268521712372554,
+        "normalized_std_error": 0.9437099065980871,
+        "marginal_wasserstein": 0.9692467026892504,
+        "symmetric_cloud_distance": 1.1106319796061483,
+        "lag_one_correlation_error": 0.0520009789266351,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "SLFC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 1.105775990873121,
+        "MAE": 0.7534334453243401,
+        "NRMSE": 0.12704774438090471
+      },
+      "autonomous": {
+        "RMSE": 25.585873485693917,
+        "MAE": 17.06597867189105,
+        "NRMSE": 2.944303942486674
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.12270008335121536
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.12270008392135034
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.12270014097434823
+        }
+      ],
+      "state_dimension": 4.319792509854052,
+      "attractor": {
+        "normalized_mean_error": 1.7067715901211091,
+        "normalized_std_error": 0.7941545610713129,
+        "marginal_wasserstein": 1.8727508568776512,
+        "symmetric_cloud_distance": 1.7176584531554737,
+        "lag_one_correlation_error": 0.015368738355000003,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "FC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.022369440113684,
+        "MAE": 0.016110034173514885,
+        "NRMSE": 0.0025807794302536735
+      },
+      "autonomous": {
+        "RMSE": 40.31201191505295,
+        "MAE": 26.56046585587201,
+        "NRMSE": 4.624380889358005
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.002617667115921977
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.002616689057633285
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0026084932045956125
+        }
+      ],
+      "state_dimension": 2.235622135493629,
+      "attractor": {
+        "normalized_mean_error": 2.7697022204692794,
+        "normalized_std_error": 0.7883646506546805,
+        "marginal_wasserstein": 3.0136936702069836,
+        "symmetric_cloud_distance": 3.4515813475074726,
+        "lag_one_correlation_error": 0.013763738758269528,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "DC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.7693733337296266,
+        "MAE": 0.5676040407985471,
+        "NRMSE": 0.08963017868046029
+      },
+      "autonomous": {
+        "RMSE": 58.906838228505706,
+        "MAE": 39.25214253221578,
+        "NRMSE": 6.565109445165026
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.07750954417206916
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.07750950381511144
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.07750548242558351
+        }
+      ],
+      "state_dimension": 2.551049526227819,
+      "attractor": {
+        "normalized_mean_error": 4.1649348870913645,
+        "normalized_std_error": 0.8152635550169632,
+        "marginal_wasserstein": 4.417560127136594,
+        "symmetric_cloud_distance": 5.381688275457126,
+        "lag_one_correlation_error": 0.03143869995906753,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "Lorenz",
+      "config": {
+        "topology": "Random",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.022509844447881205,
+        "MAE": 0.016501898073903624,
+        "NRMSE": 0.0025735327007885694
+      },
+      "autonomous": {
+        "RMSE": 19.09925940983458,
+        "MAE": 15.172165182496661,
+        "NRMSE": 2.2149627112330044
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.002419920928103665
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0024204415064729215
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0025641392502491994
+        }
+      ],
+      "state_dimension": 2.326059432972625,
+      "attractor": {
+        "normalized_mean_error": 0.17253385589973927,
+        "normalized_std_error": 0.7588117581947665,
+        "marginal_wasserstein": 0.7243556294918614,
+        "symmetric_cloud_distance": 0.7424132114805626,
+        "lag_one_correlation_error": 0.012953319057741922,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "DL",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07181654652066348,
+        "MAE": 0.03573147586299593,
+        "NRMSE": 0.02228686379376264
+      },
+      "autonomous": {
+        "RMSE": 8.403216035620632,
+        "MAE": 6.075631769823884,
+        "NRMSE": 2.4152158260029863
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.016946702672163742
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.01694215948115122
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.016626485478089415
+        }
+      ],
+      "state_dimension": 2.273094286710069,
+      "attractor": {
+        "normalized_mean_error": 0.13718982322471965,
+        "normalized_std_error": 1.1132734767621673,
+        "marginal_wasserstein": 0.9988294222178427,
+        "symmetric_cloud_distance": 1.029875150333246,
+        "lag_one_correlation_error": 0.039025742724734434,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "DLB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.23969950168779708,
+        "MAE": 0.17050501303632484,
+        "NRMSE": 0.06503886890210979
+      },
+      "autonomous": {
+        "RMSE": 5.666059473044739,
+        "MAE": 4.137615991500545,
+        "NRMSE": 1.2690552075753008
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.06538796350812623
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.06538793966765186
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.06538557247768974
+        }
+      ],
+      "state_dimension": 3.5803564954490112,
+      "attractor": {
+        "normalized_mean_error": 0.4483422995771334,
+        "normalized_std_error": 0.3822514270749026,
+        "marginal_wasserstein": 0.679041191939628,
+        "symmetric_cloud_distance": 0.5451499479070333,
+        "lag_one_correlation_error": 0.020595107244428146,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "SC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.07728329898147225,
+        "MAE": 0.03739432966605493,
+        "NRMSE": 0.024009908988256716
+      },
+      "autonomous": {
+        "RMSE": 8.321923205056793,
+        "MAE": 6.40731832147043,
+        "NRMSE": 2.4007843908600814
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.01961825788019164
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.019611944272656414
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.01918794908346953
+        }
+      ],
+      "state_dimension": 2.2576482173540935,
+      "attractor": {
+        "normalized_mean_error": 0.07620128206381557,
+        "normalized_std_error": 1.1988986174114984,
+        "marginal_wasserstein": 1.201254578477834,
+        "symmetric_cloud_distance": 1.2282498768919656,
+        "lag_one_correlation_error": 0.02907819545627018,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "CJ",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.2875540114867103,
+        "MAE": 0.15615952043861422,
+        "NRMSE": 0.08662789300274197
+      },
+      "autonomous": {
+        "RMSE": 6.189082560160421,
+        "MAE": 4.606376613814205,
+        "NRMSE": 1.602136113179115
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.05403282278017697
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.054032766275671856
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.05402714421716821
+        }
+      ],
+      "state_dimension": 4.524255426946947,
+      "attractor": {
+        "normalized_mean_error": 0.16473642318020068,
+        "normalized_std_error": 0.579677328308907,
+        "marginal_wasserstein": 0.6262558568278227,
+        "symmetric_cloud_distance": 0.6874672466201535,
+        "lag_one_correlation_error": 0.013189970474369983,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "SLC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.6084556967570984,
+        "MAE": 0.41777081729953536,
+        "NRMSE": 0.16847773220543655
+      },
+      "autonomous": {
+        "RMSE": 8.551184317150591,
+        "MAE": 7.252887732402864,
+        "NRMSE": 2.1239331647770183
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.14149075336432046
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.1414907455300333
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.14148996217664447
+        }
+      ],
+      "state_dimension": 5.202877086561916,
+      "attractor": {
+        "normalized_mean_error": 1.5961396239586225,
+        "normalized_std_error": 0.8239975597975914,
+        "marginal_wasserstein": 1.7618088335065096,
+        "symmetric_cloud_distance": 2.2114511901522675,
+        "lag_one_correlation_error": 0.019223071000278463,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "SLFB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.44966270783498996,
+        "MAE": 0.32446631259535247,
+        "NRMSE": 0.12377880474640429
+      },
+      "autonomous": {
+        "RMSE": 6.143238223578002,
+        "MAE": 4.718728500584513,
+        "NRMSE": 1.5008016539490594
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.1207972205172892
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.1207971575488072
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.12079086277026768
+        }
+      ],
+      "state_dimension": 3.927991595832447,
+      "attractor": {
+        "normalized_mean_error": 0.22524821224357403,
+        "normalized_std_error": 0.33535344789906113,
+        "marginal_wasserstein": 0.5031218872878244,
+        "symmetric_cloud_distance": 0.5762263176767753,
+        "lag_one_correlation_error": 0.009911790015944222,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "SLDB",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.9034801091616522,
+        "MAE": 0.702298924319807,
+        "NRMSE": 0.2251811539404035
+      },
+      "autonomous": {
+        "RMSE": 6.716080905809753,
+        "MAE": 4.9994782566225435,
+        "NRMSE": 1.4279826894373089
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.21347829713847877
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.21347829590711098
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.21347817280278614
+        }
+      ],
+      "state_dimension": 4.7127377913583555,
+      "attractor": {
+        "normalized_mean_error": 0.042339707774856294,
+        "normalized_std_error": 0.3265816137545714,
+        "marginal_wasserstein": 0.302250121580525,
+        "symmetric_cloud_distance": 0.5003160165198784,
+        "lag_one_correlation_error": 0.05218198007422211,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "SLFC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.526590845056214,
+        "MAE": 0.30655996164846483,
+        "NRMSE": 0.1567774560853519
+      },
+      "autonomous": {
+        "RMSE": 5.530836949975114,
+        "MAE": 4.353723640599382,
+        "NRMSE": 1.431543287952002
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.11016001987003105
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.11016000744365419
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.11015876497127702
+        }
+      ],
+      "state_dimension": 5.162479093775072,
+      "attractor": {
+        "normalized_mean_error": 0.05057779161675476,
+        "normalized_std_error": 0.5118719327854254,
+        "marginal_wasserstein": 0.6932326576616411,
+        "symmetric_cloud_distance": 0.9762218738995598,
+        "lag_one_correlation_error": 0.023495238972578585,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "FC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.0717954665065087,
+        "MAE": 0.032345293768170816,
+        "NRMSE": 0.022247720306627375
+      },
+      "autonomous": {
+        "RMSE": 6.0014560550804585,
+        "MAE": 4.653971050161358,
+        "NRMSE": 1.5994760826921928
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.015267373991072912
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.015260092094786052
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.014827472963739879
+        }
+      ],
+      "state_dimension": 2.295186781333728,
+      "attractor": {
+        "normalized_mean_error": 0.035267442139378165,
+        "normalized_std_error": 0.7555263588359616,
+        "marginal_wasserstein": 0.8158425217822293,
+        "symmetric_cloud_distance": 0.8148390224194558,
+        "lag_one_correlation_error": 0.08024621648151593,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "DC",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.2637799911321623,
+        "MAE": 0.19349390183226353,
+        "NRMSE": 0.0703510601090833
+      },
+      "autonomous": {
+        "RMSE": 21.747042206664506,
+        "MAE": 14.163894490158514,
+        "NRMSE": 4.509241502755067
+      },
+      "selected_beta": 0.0001,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.06382190013249116
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.06382187639625896
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.0638195332921678
+        }
+      ],
+      "state_dimension": 3.6028906699255523,
+      "attractor": {
+        "normalized_mean_error": 2.8901317540696976,
+        "normalized_std_error": 0.9481648052786413,
+        "marginal_wasserstein": 2.919448668004135,
+        "symmetric_cloud_distance": 2.9987197033712305,
+        "lag_one_correlation_error": 0.006828364237697467,
+        "cloud_sample_count": 320
+      }
+    },
+    {
+      "dataset": "R\u00f6ssler",
+      "config": {
+        "topology": "Random",
+        "n": 60,
+        "mode": "exploratory",
+        "weight": 0.8,
+        "input_scale": 0.3,
+        "leak": 0.8,
+        "bias": 0.0,
+        "jump": 3,
+        "density": 0.1,
+        "radius": 0.9,
+        "seed": 17
+      },
+      "teacher": {
+        "RMSE": 0.011375455249512502,
+        "MAE": 0.0062658822965220165,
+        "NRMSE": 0.003469123378791649
+      },
+      "autonomous": {
+        "RMSE": 18.964264682390656,
+        "MAE": 16.005149096926388,
+        "NRMSE": 5.31025911516495
+      },
+      "selected_beta": 1e-08,
+      "validation": [
+        {
+          "beta": 1e-08,
+          "validation_NRMSE": 0.0030160937318621127
+        },
+        {
+          "beta": 1e-06,
+          "validation_NRMSE": 0.0030202540249504705
+        },
+        {
+          "beta": 0.0001,
+          "validation_NRMSE": 0.003418983740950233
+        }
+      ],
+      "state_dimension": 1.929589923751753,
+      "attractor": {
+        "normalized_mean_error": 4.048585503388957,
+        "normalized_std_error": 0.5784248104609869,
+        "marginal_wasserstein": 4.1812138707739335,
+        "symmetric_cloud_distance": 5.137871852353756,
+        "lag_one_correlation_error": 0.02143355056942627,
+        "cloud_sample_count": 320
+      }
+    }
+  ]
+}

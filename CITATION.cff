@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this software and the scientific paper underlying its reservoir definitions."
+title: "Does wiring matter? Reservoir Topology Lab"
+authors:
+  - family-names: Sim
+    given-names: Jia Hui
+    affiliation: Tohoku University
+    website: https://simjiahui.github.io/
+version: 0.1.0
+type: software
+license: MIT
+repository-code: https://github.com/simjiahui/does-wiring-matter
+references:
+  - type: article
+    authors:
+      - family-names: Martinuzzi
+        given-names: Francesco
+    title: Minimal deterministic echo state networks outperform random reservoirs in learning chaotic dynamics
+    year: 2025
+    journal: Chaos
+    volume: 35
+    start: '091108'
+    doi: 10.1063/5.0288751

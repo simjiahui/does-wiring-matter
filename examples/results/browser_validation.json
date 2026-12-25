@@ -1,0 +1,23 @@
+{
+  "http_status": 200,
+  "javascript_errors": [],
+  "checks": [
+    "explainer and pulse animation",
+    "gallery",
+    "dynamics",
+    "forecast",
+    "comparison button",
+    "mobile viewport",
+    "configuration JSON download",
+    "forecast NPZ download and contents"
+  ],
+  "browser": "159.0.8154.112",
+  "screenshots": [
+    "explainer.png",
+    "app_topology.png",
+    "app_dynamics.png",
+    "app_forecast.png",
+    "app_comparison.png",
+    "explainer_mobile.png"
+  ]
+}
