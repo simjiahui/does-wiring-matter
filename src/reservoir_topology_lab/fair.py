@@ -10,7 +10,7 @@ from dataclasses import replace
 import numpy as np
 
 from .data import generate
-from .esn import ESN, ridge
+from .esn import ESN
 from .topologies import Config, recurrent, spectral_radius
 
 BETAS = tuple(10.0**-k for k in range(1, 10))
@@ -52,8 +52,11 @@ def select(designs, targets, train, validation, test, betas=BETAS):
     """Fit every design on train, choose on validation, predict test. Test is never scored."""
     best = (np.inf, None)
     for x in designs:
+        # The same solution as esn.ridge, with one decomposition shared by every beta.
+        u, s, vt = np.linalg.svd(x[train], full_matrices=False)
+        projected = u.T @ targets[train]
         for beta in betas:
-            coef = ridge(x[train], targets[train], beta)
+            coef = (vt.T * (s / (s * s + beta))) @ projected
             score = np.mean((x[validation] @ coef - targets[validation]) ** 2)
             if score < best[0]:
                 best = (score, x[test] @ coef)

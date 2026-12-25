@@ -3,6 +3,7 @@
 import numpy as np
 import plotly.graph_objects as go
 
+from .explainer_text import percent
 from .topologies import graph
 
 INK, MUTED, ACCENT, QUIET, GRID = "#182b41", "#58616c", "#a03a6c", "#a8a4a4", "#e2d6cf"
@@ -169,10 +170,6 @@ def memory_figure(curves, names, chosen):
     return fig
 
 
-def percent(value):
-    return f"{value:.2%}" if value < 0.01 else f"{value:.1%}"
-
-
 def error_figure(errors, names, chosen):
     order = sorted(errors, key=lambda k: -np.median(errors[k]))
     medians = [float(np.median(errors[k])) for k in order]
@@ -192,7 +189,7 @@ def error_figure(errors, names, chosen):
                 width=4,
             ),
             customdata=[[min(errors[k]), max(errors[k])] for k in order],
-            hovertemplate="median %{x:.2%}<br>range %{customdata[0]:.2%}–%{customdata[1]:.2%}"
+            hovertemplate="median %{x:.3%}<br>range %{customdata[0]:.3%}–%{customdata[1]:.3%}"
             "<extra>%{y}</extra>",
         )
     )
@@ -204,7 +201,8 @@ def error_figure(errors, names, chosen):
     fig = base(fig, 290)
     fig.update_xaxes(
         title="Typical error (shorter is better)",
-        tickformat=".2%" if max(medians) < 0.01 else ".0%",
+        tickformat=".3%" if max(medians) < 0.001 else ".2%" if max(medians) < 0.01 else ".0%",
+        nticks=6,
         range=[0, 1.18 * max(max(errors[k]) for k in order)],
     )
     fig.update_yaxes(showgrid=False, tickfont=dict(color=INK))
@@ -257,3 +255,15 @@ def recall_figure(inputs, recalled, name):
     fig.update_xaxes(title="24 numbers, in the order they arrived", showticklabels=False)
     fig.update_yaxes(range=[-1.15, 1.15], tickvals=[-1, 0, 1])
     return fig
+
+
+def sparkline(values, on):
+    """A small SVG preview of a signal."""
+    values = np.asarray(values, dtype=float)
+    x = np.linspace(3, 157, len(values))
+    y = 45 - 40 * (values - values.min()) / (values.max() - values.min())
+    path = " ".join(f"{a:.1f},{b:.1f}" for a, b in zip(x, y))
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50"><polyline fill="none" '
+        f'stroke="{ACCENT if on else "#7b8794"}" stroke-width="1.8" points="{path}"/></svg>'
+    )

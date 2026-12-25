@@ -123,7 +123,9 @@ Memory: N=60, input magnitude 0.1, zero bias, delays 1…40, 20 repeats, otherwi
 above. A wider check covers N={30,60,120}, radius {0.5,0.7,0.9,0.95} and input
 magnitude {0.03,0.1,0.3}, with five repeats each.
 
-Prediction: 20 non-overlapping Mackey–Glass windows of 2,000 samples. A separate
+Prediction: five signals (Mackey–Glass, Lorenz, Rössler, noisy sine, output-only
+NARMA10), each with 20 windows of 2,000 samples: consecutive windows for the first three,
+new random draws for the others. Only the first channel is observed. A separate
 readout predicts z[t+h] directly for each h in {1,5,10,20}, with a chronological
 60/20/20 split by target. Every wiring chooses by validation error among radius
 {0.5,0.7,0.9}, input magnitude {0.1,0.3,1}, bias {0,0.5} and ridge 10⁻¹…10⁻⁹. The

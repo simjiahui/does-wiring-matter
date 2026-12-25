@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np
 from streamlit.testing.v1 import AppTest
 
+from reservoir_topology_lab.explainer_text import NAMES, SIGNALS, prediction_sentence
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -45,8 +47,10 @@ def test_explainer_every_choice():
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not app.exception
     assert app.title[0].value == "Does wiring matter?"
-    # Controls in page order: wiring, recall delay, prediction horizon.
-    for index, options in enumerate([["DL", "CJ", "Random", "SC"], [1, 5, 30, 15], [1, 5, 10, 20]]):
+    # Controls in page order: wiring, recall delay, signal, prediction horizon.
+    for index, options in enumerate(
+        [["DL", "CJ", "Random", "SC"], [1, 5, 30, 15], list(SIGNALS), [1, 5, 10, 20]]
+    ):
         for option in options:
             app.button_group[index].set_value(option).run()
             assert not app.exception, option
@@ -68,13 +72,38 @@ def test_explainer_claims_hold_in_saved_study():
     study = json.loads((ROOT / "data" / "explainer.json").read_text(encoding="utf-8"))
     checks = study["memory_checks"]
     assert len(checks) == 36 and all(c["SC"] > c["Random"] for c in checks)
-    one, far = (study["prediction"][h]["errors"] for h in ("1", "20"))
-    kinds = ["DL", "SC", "CJ", "Random"]
-    assert all(np.median(one["Linear"]) <= np.median(one[k]) for k in kinds)
-    assert all(r < s for r, s in zip(far["Random"], far["SC"]))
-    for h in ("5", "10", "20"):
-        errors = study["prediction"][h]["errors"]
-        assert all(np.median(errors["Linear"]) > np.median(errors[k]) for k in kinds)
+    assert set(study["prediction"]) == set(SIGNALS)
+
+    def medians(signal, horizon):
+        errors = study["prediction"][signal][horizon]["errors"]
+        return {k: np.median(errors[k]) for k in (*NAMES, "Linear")}
+
+    for signal in ("Mackey–Glass", "Lorenz", "Rössler"):
+        for horizon in ("5", "10", "20"):
+            m = medians(signal, horizon)
+            assert min(m, key=m.get) in ("Random", "CJ") and max(m, key=m.get) == "Linear"
+    for horizon in ("1", "5", "10", "20"):
+        m = medians("Noisy sine", horizon)
+        assert min(m, key=m.get) == "Linear"
+    for horizon in ("10", "20"):
+        assert min(medians("NARMA10", horizon).values()) > 0.9
+
+
+def test_prediction_sentence_cases():
+    def errors(linear, line, ring, shortcuts, random, spread=0.0):
+        noise = spread * np.array([1, -1] * 10)
+        values = dict(Linear=linear, DL=line, SC=ring, CJ=shortcuts, Random=random)
+        return {k: list(v + noise * (k == "Random")) for k, v in values.items()}
+
+    say = prediction_sentence
+    assert "nothing works" in say("SC", 20, errors(1.0, 1.0, 1.0, 1.0, 1.0))
+    assert "struggles" in say("SC", 1, errors(0.7, 0.7, 0.7, 0.7, 0.7))
+    assert "don’t need" in say("SC", 5, errors(0.05, 0.06, 0.06, 0.06, 0.06))
+    assert "about the same as" in say("CJ", 1, errors(0.0458, 0.05, 0.05, 0.0461, 0.05))
+    won = say("SC", 5, errors(0.4, 0.2, 0.2, 0.2, 0.1))
+    assert "2.0 times that of the ring" in won and "random network does best" in won
+    assert "does best of the four" in say("Random", 5, errors(0.4, 0.2, 0.2, 0.2, 0.1))
+    assert "too close" in say("SC", 5, errors(0.4, 0.3, 0.3, 0.2, 0.199, spread=0.01))
 
 
 def test_result_sentences_match_the_numbers():

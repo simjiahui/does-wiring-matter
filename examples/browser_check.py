@@ -17,7 +17,7 @@ with sync_playwright() as p:
         headless=True,
         args=["--no-sandbox", "--disable-dev-shm-usage"],
     )
-    page = browser.new_page(viewport={"width": 1280, "height": 4300}, device_scale_factor=1)
+    page = browser.new_page(viewport={"width": 1280, "height": 4600}, device_scale_factor=1)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     response = page.goto(BASE, wait_until="networkidle")
@@ -27,6 +27,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelectorAll('.js-plotly-plot').length === 5")
     drawn = "[...document.querySelectorAll('.stage img')].filter(e => e.naturalWidth > 0).length"
     assert page.evaluate(drawn) == 3, "diagram drawings missing"
+    assert page.evaluate(drawn.replace(".stage", ".signals")) == 5, "signal previews missing"
     colors = (
         "[...document.querySelector('.js-plotly-plot')"
         ".querySelectorAll('.scatterlayer path.point')].map(e => e.style.fill).join()"
@@ -71,7 +72,7 @@ with sync_playwright() as p:
     page.get_by_text("Topology Gallery", exact=True).click()
     page.get_by_role("heading", name="Topology Gallery", exact=True).wait_for()
     mobile = browser.new_page(
-        viewport={"width": 390, "height": 5900},
+        viewport={"width": 390, "height": 6400},
         device_scale_factor=1,
         is_mobile=True,
         has_touch=True,

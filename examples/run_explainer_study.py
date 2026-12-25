@@ -1,6 +1,6 @@
 """Compute the numbers shown on the explainer page. Run: python examples/run_explainer_study.py
 
-Writes data/explainer.json. Takes about a minute on four cores.
+Writes data/explainer.json. Takes about two minutes on four cores.
 """
 
 import json
@@ -19,6 +19,7 @@ from reservoir_topology_lab.topologies import Config  # noqa: E402
 KINDS = ("DL", "SC", "CJ", "Random")
 FEEDBACK = (0.5, 0.6, 0.7, 0.8, 0.9)
 HORIZONS = (1, 5, 10, 20)
+SIGNALS = ("Mackey–Glass", "Lorenz", "Rössler", "Noisy sine", "NARMA10")
 DELAYS, REPEATS = 40, 20
 RECALL_AFTER, RECALL_COUNT = (1, 5, 15, 30), 24
 
@@ -65,18 +66,24 @@ def main():
         (n, f, u) for n in (30, 60, 120) for f in (0.5, 0.7, 0.9, 0.95) for u in (0.03, 0.1, 0.3)
     ]
     grid_jobs = [(k, *g, s) for g in grid for k in KINDS for s in range(100, 105)]
-    data = segments("Mackey–Glass", 2000, REPEATS)
+    # Observe one channel. Seeds are kept apart from those that build the random networks.
+    windows = [
+        (name, i, window[:, :1])
+        for name in SIGNALS
+        for i, window in enumerate(segments(name, 2000, REPEATS, seed=1000))
+    ]
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
-        predicted = list(pool.map(horizon, [(d, 17 + i) for i, d in enumerate(data)]))
+        found = list(pool.map(horizon, [(d, 17 + i) for _, i, d in windows]))
         curves = dict(zip(main_jobs, pool.map(memory, main_jobs, chunksize=4)))
         checks = dict(zip(grid_jobs, pool.map(memory, grid_jobs, chunksize=4)))
+    predicted = {name: [r for (n, _, _), r in zip(windows, found) if n == name] for name in SIGNALS}
     report = {
         "settings": {
             "units": 60,
             "memory_input_scale": 0.1,
             "delays": DELAYS,
             "repeats": REPEATS,
-            "prediction_data": "Mackey–Glass, 20 non-overlapping stretches of 2,000 samples",
+            "prediction_data": "20 separate stretches of 2,000 samples per signal, first channel",
         },
         "memory": {
             k: {str(f): [curves[k, 60, f, 0.1, s] for s in range(REPEATS)] for f in FEEDBACK}
@@ -96,17 +103,20 @@ def main():
             for n, f, u in grid
         ],
         "prediction": {
-            str(h): {
-                "errors": {
-                    k: [round(p[h]["errors"][k], 5) for p in predicted]
-                    for k in predicted[0][h]["errors"]
-                },
-                "example": {
-                    "truth": predicted[0][h]["truth"],
-                    "predictions": predicted[0][h]["predictions"],
-                },
+            name: {
+                str(h): {
+                    "errors": {
+                        k: [round(r[h]["errors"][k], 6) for r in repeats]
+                        for k in repeats[0][h]["errors"]
+                    },
+                    "example": {
+                        "truth": repeats[0][h]["truth"],
+                        "predictions": repeats[0][h]["predictions"],
+                    },
+                }
+                for h in HORIZONS
             }
-            for h in HORIZONS
+            for name, repeats in predicted.items()
         },
     }
     path = Path(__file__).resolve().parents[1] / "data" / "explainer.json"

@@ -12,23 +12,29 @@ what it remembers and how well it predicts.
 
 ## The short answer
 
-Yes, but there is no single best wiring. With feedback strength matched:
+Yes, but the best wiring depends on the job and the signal.
 
-| Network of 60 units | Memory score (of 40) | Error predicting 20 steps ahead |
-|---|---:|---:|
-| Ring | 33.9 | 4.7% |
-| Line | 31.1 | 4.5% |
-| Random | 22.1 | 1.8% |
-| Ring with shortcuts | 13.1 | 5.5% |
-| Linear method, no network | – | 37.7% |
+**Remembering.** With 60 units and matched feedback, the ring scores 33.9 out of 40, the
+line 31.1, the random network 22.1 and the ring with shortcuts 13.1. The ring beat the
+random network in all 36 combinations of size, feedback and input strength we tried.
 
-- **A simple ring remembers more than a random network.** This held in all 36
-  combinations of network size, feedback and input strength tested.
-- **The random network predicts this chaotic signal better,** in all 20 repeats.
-- **One step ahead, no network is needed.** A linear method does at least as well.
+**Predicting 10 steps ahead.** Typical error; 100% is no better than guessing the average:
 
-This is a teaching demo, not a benchmark. The prediction test uses one signal
-(Mackey–Glass) and one network size. The exact protocol is in
+| Signal | Simple formula | Line | Ring | Ring with shortcuts | Random |
+|---|---:|---:|---:|---:|---:|
+| Almost regular (Mackey–Glass, chaotic) | 29.7% | 10.2% | 10.1% | 13.6% | **4.1%** |
+| Butterfly chaos (Lorenz) | 29.7% | 4.8% | 4.7% | 2.8% | **1.7%** |
+| Spiral chaos (Rössler) | 26.7% | 2.1% | 2.6% | **1.2%** | 1.5% |
+| Noisy rhythm (two waves plus noise) | **6.0%** | 7.0% | 7.5% | 6.7% | 7.7% |
+| Mostly chance (NARMA10, hidden input) | 93.1% | 93.2% | 93.4% | 93.9% | 93.0% |
+
+- **Chaotic signals:** from 5 steps ahead, the random network or the ring with shortcuts
+  does best, and every network beats the simple formula.
+- **Noisy rhythm:** the simple formula beats every network.
+- **Mostly chance:** nothing works.
+
+This is a teaching demo, not a benchmark. The signals are made from equations, and the
+prediction test uses one network size. The exact protocol is in
 [Mathematics](docs/MATHEMATICS.md#explainer-study-and-matched-comparisons).
 
 ## Run it

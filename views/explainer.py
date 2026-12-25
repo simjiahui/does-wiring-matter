@@ -14,12 +14,15 @@ from reservoir_topology_lab.explainer_plots import (
     memory_figure,
     pulse_figure,
     recall_figure,
+    sparkline,
 )
 from reservoir_topology_lab.explainer_text import (
     NAMES,
+    SIGNALS,
     THE,
     memory_sentence,
     memory_totals,
+    percent,
     prediction_sentence,
     recall_sentence,
 )
@@ -174,14 +177,23 @@ with st.expander("How we measured this"):
 
 st.header("3. Can it predict what comes next?")
 st.write(
-    "Now the network has to look forward. We give it a signal that looks almost regular but never "
-    "quite repeats: it is **chaotic**, so small differences grow. For comparison, we also try a "
-    "**simple formula** that adds up past values, with no network at all."
+    "Now the network has to look forward. Try different signals: some suit a network, and some "
+    "don’t. For comparison, we also try a **simple formula** that adds up past values, with no "
+    "network at all."
 )
+signal = choice("Pick a signal", list(SIGNALS), "Mackey–Glass", lambda k: SIGNALS[k][0])
+previews = "".join(
+    f'<div class="score{" on" if k == signal else ""}">'
+    + as_image([sparkline(results["prediction"][k]["1"]["example"]["truth"], k == signal)])
+    + f"<span>{SIGNALS[k][0]}</span></div>"
+    for k in SIGNALS
+)
+st.html(f'<div class="scores signals">{previews}</div>')
+st.write(SIGNALS[signal][1])
 horizon = choice(
     "How far ahead?", [1, 5, 10, 20], 20, lambda h: "1 step" if h == 1 else f"{h} steps"
 )
-study = results["prediction"][str(horizon)]
+study = results["prediction"][signal][str(horizon)]
 labels = {**NAMES, "Linear": "Simple formula"}
 errors = {k: study["errors"][k] for k in labels}
 example = study["example"]
@@ -197,37 +209,44 @@ st.plotly_chart(
 st.write(prediction_sentence(chosen, horizon, errors))
 st.plotly_chart(error_figure(errors, labels, chosen), width="stretch", config=CHART, key="errors")
 with st.expander("Why does this happen?"):
-    st.markdown(
-        """
-This part is **a likely explanation, not something we tested here.** To predict this signal, the
-readout needs many different combinations of past values, not a tidy record of each one. A random
-network mixes the past in many ways, so it may offer the readout more to work with. The same mixing
-that blurs its memory could be what helps it predict.
-
-One thing we did rule out: the random network also receives its input in a random way. When both
-networks received it in the same way, the random one still predicted better.
+    st.markdown(f"**Network or simple formula?** {SIGNALS[signal][2]}")
+    if signal in ("Mackey–Glass", "Lorenz", "Rössler"):
+        st.markdown(
+            """
+**Which wiring?** On all three chaotic signals, the random network or the ring with shortcuts does
+best from 5 steps ahead. This is **a likely explanation, not something we tested here:** both of
+them mix the past in many ways, which may give the readout more to work with. The same mixing that
+blurs their memory could be what helps them predict.
 """
-    )
+        )
+    if signal == "Mackey–Glass":
+        st.markdown(
+            "One thing we did rule out, for this signal: the random network also receives its "
+            "input in a random way. When both networks received it in the same way, the random "
+            "one still predicted better than the ring."
+        )
 with st.expander("How we measured this"):
     st.markdown(
         """
-- The signal is the Mackey–Glass equation, a standard test for prediction methods.
 - Bars show the median over 20 separate stretches of signal. Thin lines show the full range.
 - Error is relative to how much the signal naturally varies. Always guessing its average would
   score about 100%.
 - The simple formula is a weighted sum of up to 60 past values (linear regression).
+- We name a winner only if it beats the runner-up in at least 15 of the 20 repeats.
+- The butterfly and spiral signals really have three parts. The networks see only the first.
+- “Steps” are not the same length in every signal, so compare methods within a signal, not
+  errors between signals.
 """
     )
 
 st.header("So, does it matter?")
 top = memory_totals({k: v["0.9"] for k, v in results["memory"].items()})
-far = {k: float(np.median(v)) for k, v in results["prediction"]["20"]["errors"].items()}
 st.markdown(
-    f"""<div class="takeaway"><b>Yes, but there is no single best wiring.</b> The simple ring
-remembers longer: it scores {top["SC"]:.0f} out of 40, against {top["Random"]:.0f} for the random
-network. But the random network predicts better: 20 steps ahead, its error is {far["Random"]:.1%},
-against {far["SC"]:.1%} for the ring. Remembering the past and predicting the future are different
-jobs.</div>""",
+    f"""<div class="takeaway"><b>Yes, but the best wiring depends on the job and the signal.</b>
+For remembering, the simple ring does best: it scores {top["SC"]:.0f} out of 40, against
+{top["Random"]:.0f} for the random network. For predicting chaotic signals 5 or more steps
+ahead, the random network or the ring with shortcuts does best. For a noisy rhythm, a simple
+formula beats them all. And when a signal is mostly chance, no wiring can save you.</div>""",
     unsafe_allow_html=True,
 )
 with st.expander("How the comparison was kept fair"):
@@ -246,8 +265,8 @@ with st.expander("How the comparison was kept fair"):
 with st.expander("What this doesn’t show"):
     st.markdown(
         """
-- This is a teaching demo, not a benchmark. The prediction test uses one signal and one network
-  size, and other signals may favour other wirings.
+- This is a teaching demo, not a benchmark. The prediction test uses five signals made from
+  equations and one network size. Real-world data may behave differently.
 - “Memory” here means recovering past inputs with a simple readout. It isn’t the only kind.
 - The random network differs from the ring in its link strengths as well as its wiring.
 - The networks predict directly 1 to 20 steps ahead. They don’t run freely on their own output,
@@ -255,14 +274,15 @@ with st.expander("What this doesn’t show"):
 """
     )
 with st.expander("See the numbers"):
+    st.caption(f"Prediction errors are for the signal “{SIGNALS[signal][0]}”.")
     st.dataframe(
         [
             {
                 "Wiring": labels[k],
                 "Memory score": round(totals[k], 1) if k in totals else None,
                 **{
-                    f"Error, {h} ahead": f"{np.median(r['errors'][k]):.2%}"
-                    for h, r in results["prediction"].items()
+                    f"Error, {h} ahead": percent(np.median(r["errors"][k]))
+                    for h, r in results["prediction"][signal].items()
                 },
             }
             for k in labels
